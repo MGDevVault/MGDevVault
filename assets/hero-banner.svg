@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none" role="img" aria-label="MGDevVault — MOHIT MG Developer Banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050b08"/>
+      <stop offset="55%" stop-color="#07150f"/>
+      <stop offset="100%" stop-color="#0a1f15"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 95) rotate(135) scale(460 360)">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#16a34a" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#050b08" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(170 280) rotate(-18) scale(340 220)">
+      <stop offset="0%" stop-color="#84cc16" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050b08" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="0.35" cy="0.3" r="0.72">
+      <stop offset="0%" stop-color="#bbf7d0" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#4ade80" stop-opacity="0.78"/>
+      <stop offset="75%" stop-color="#15803d" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#052e16" stop-opacity="0.2"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1198" height="318" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <rect width="1200" height="320" fill="url(#glowA)"/>
+    <rect width="1200" height="320" fill="url(#glowB)"/>
+
+    <!-- Subtle orbital arcs -->
+    <circle cx="965" cy="160" r="215" stroke="#4ade80" stroke-opacity="0.11" stroke-width="1"/>
+    <circle cx="965" cy="160" r="158" stroke="#86efac" stroke-opacity="0.13" stroke-width="1" stroke-dasharray="4 7"/>
+    <circle cx="965" cy="160" r="98" fill="url(#orb)" opacity="0.22"/>
+    <circle cx="965" cy="160" r="64" stroke="#86efac" stroke-opacity="0.28" stroke-width="1.2"/>
+
+    <!-- Minimal star points -->
+    <circle cx="745" cy="64" r="1.5" fill="#bbf7d0" opacity="0.65"/>
+    <circle cx="820" cy="248" r="1.2" fill="#86efac" opacity="0.5"/>
+    <circle cx="1090" cy="82" r="1.8" fill="#dcfce7" opacity="0.7"/>
+    <circle cx="1128" cy="222" r="1.3" fill="#4ade80" opacity="0.55"/>
+    <circle cx="662" cy="112" r="1.1" fill="#86efac" opacity="0.4"/>
+    <circle cx="888" cy="54" r="1.2" fill="#d9f99d" opacity="0.6"/>
+    <circle cx="1042" cy="264" r="1.4" fill="#bbf7d0" opacity="0.5"/>
+
+    <!-- Left typography block -->
+    <g transform="translate(68, 78)">
+      <text x="0" y="0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="3.2" fill="#86efac" font-weight="600">DEVELOPER VAULT  •  MOHIT MG</text>
+
+      <text x="0" y="76" font-family="'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" letter-spacing="-2.4" fill="#f0fdf4" font-weight="700">MGDevVault</text>
+
+      <text x="0" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#bbf7d0" opacity="0.88" font-weight="400">AI Builder  •  Vibe Coder  •  Product Maker</text>
+
+      <line x1="0" y1="146" x2="430" y2="146" stroke="#4ade80" stroke-opacity="0.22" stroke-width="1"/>
+
+      <text x="0" y="176" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" fill="#9ca3af" letter-spacing="0.4">Idea → Prototype → Build → Break → Fix → Ship</text>
+    </g>
+
+    <!-- Right minimal terminal glyph inside orb -->
+    <g transform="translate(933, 134)">
+      <rect x="0" y="0" width="64" height="52" rx="10" fill="#04110b" fill-opacity="0.72" stroke="#4ade80" stroke-opacity="0.45" stroke-width="1.2"/>
+      <path d="M16 19 L25 26 L16 33" stroke="#86efac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="31" y1="33" x2="46" y2="33" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="22" stroke="#4ade80" stroke-opacity="0.18" stroke-width="1.5"/>
+</svg>
