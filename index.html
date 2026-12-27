@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MGDevVault — MOHIT MG | AI Builder &amp; Product Maker</title>
+  <meta name="description" content="Developer home and product showcase of Mohit MG (MGDevVault) — AI-assisted builder, vibe coder, and product maker shipping Android apps, web experiences, games, and privacy tools." />
+  <meta name="theme-color" content="#050a07" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307150f'/%3E%3Cpath d='M18 23l11 9-11 9M34 41h13' fill='none' stroke='%234ade80' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050a07;
+      --bg-elevated: rgba(11, 22, 16, 0.72);
+      --bg-solid: #0a150f;
+      --surface-hover: rgba(18, 36, 26, 0.85);
+      --border: rgba(134, 239, 172, 0.14);
+      --border-strong: rgba(134, 239, 172, 0.28);
+      --text: #eef7f1;
+      --text-muted: #98b0a1;
+      --text-dim: #6f8778;
+      --accent: #4ade80;
+      --accent-soft: #86efac;
+      --accent-ink: #04120a;
+      --accent-bg: rgba(74, 222, 128, 0.1);
+      --nav-bg: rgba(5, 10, 7, 0.74);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max: 1120px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f8f4;
+      --bg-elevated: rgba(255, 255, 255, 0.82);
+      --bg-solid: #ffffff;
+      --surface-hover: rgba(240, 249, 243, 0.96);
+      --border: rgba(21, 94, 52, 0.14);
+      --border-strong: rgba(21, 94, 52, 0.3);
+      --text: #0b1c12;
+      --text-muted: #3e5949;
+      --text-dim: #647d6e;
+      --accent: #15803d;
+      --accent-soft: #166534;
+      --accent-ink: #ffffff;
+      --accent-bg: rgba(21, 128, 61, 0.08);
+      --nav-bg: rgba(243, 248, 244, 0.82);
+      --shadow: 0 18px 42px rgba(9, 44, 22, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+      background: var(--bg);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Ambient organic WebGL backdrop with CSS fallback */
+    .ambient-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(640px 520px at 86% 18%, rgba(74, 222, 128, 0.16), transparent 68%),
+        radial-gradient(500px 420px at 12% 78%, rgba(22, 163, 74, 0.11), transparent 70%),
+        var(--bg);
+      transition: background 0.35s ease;
+    }
+
+    html[data-theme="light"] .ambient-fallback {
+      background:
+        radial-gradient(640px 520px at 86% 16%, rgba(34, 197, 94, 0.15), transparent 68%),
+        radial-gradient(500px 420px at 10% 82%, rgba(21, 128, 61, 0.08), transparent 70%),
+        var(--bg);
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .theme-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    html[data-theme="dark"] .icon-moon { display: none; }
+    html[data-theme="light"] .icon-sun { display: none; }
+
+    .menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 72px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.85rem, 6.4vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      max-width: 14ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin-bottom: 36px;
+    }
+
+    .hero-sub strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 64px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Stats strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+    }
+
+    .stat-item {
+      background: var(--bg-elevated);
+      padding: 24px 26px;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .stat-note {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    .sec-desc {
+      max-width: 48ch;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Filter tabs */
+    .filters {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      color: var(--accent-ink);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Project grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .project-cat {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-soft);
+    }
+
+    .project-status {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+
+    .project-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    .project-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.2s ease;
+    }
+
+    .project-link:hover {
+      transform: translateX(3px);
+    }
+
+    /* Build loop */
+    .loop-track {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .loop-step {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 14px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .loop-step:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .loop-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+    }
+
+    .loop-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Tech Stack */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stack-group {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      backdrop-filter: blur(14px);
+    }
+
+    .stack-group h3 {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-soft);
+      margin-bottom: 18px;
+    }
+
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      list-style: none;
+    }
+
+    .stack-list li {
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: var(--accent-bg);
+      border: 1px solid var(--border);
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* About & AI split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    .editorial-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      backdrop-filter: blur(14px);
+    }
+
+    .editorial-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .editorial-panel p + p {
+      margin-top: 14px;
+    }
+
+    .editorial-panel p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .quote-line {
+      margin-top: 22px;
+      padding-left: 16px;
+      border-left: 2px solid var(--accent);
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    .focus-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .focus-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .focus-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .focus-list strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .bar {
+      width: 110px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+    }
+
+    /* Connect CTA / Footer */
+    .connect-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 48px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      backdrop-filter: blur(16px);
+    }
+
+    .connect-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+      line-height: 1.15;
+    }
+
+    .connect-box p {
+      color: var(--text-muted);
+      margin-top: 10px;
+      max-width: 44ch;
+    }
+
+    .connect-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      color: var(--text-dim);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .projects-grid,
+      .split-grid,
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .loop-track {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 64px 0 48px;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .loop-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .connect-box {
+        padding: 32px 24px;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 24px;
+        gap: 16px;
+        background: var(--bg-solid);
+        border-bottom: 1px solid var(--border);
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-fallback" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="MGDevVault home">
+        <span class="brand-mark">&gt;_</span>
+        <span>MGDevVault</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#loop">Build Loop</a>
+        <a href="#stack">Stack</a>
+        <a href="#about">About</a>
+        <a href="#connect">Connect</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <p class="eyebrow">Mohit MG &bull; Developer Vault &bull; SuperNova Ecosystem</p>
+        <h1>Building Ideas Into Reality</h1>
+        <p class="hero-sub">
+          I'm <strong>Mohit MG (MGDevVault)</strong> — an AI-assisted builder, vibe coder, and product maker crafting offline-first Android apps, fast web experiences, multiplayer games, and privacy utilities.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">Explore Projects &rarr;</a>
+          <a class="btn btn-secondary" href="https://github.com/MGDevVault" target="_blank" rel="noopener">GitHub @MGDevVault</a>
+          <a class="btn btn-secondary" href="https://github.com/SuperNovaMG" target="_blank" rel="noopener">SuperNova MG</a>
+        </div>
+
+        <div class="stats-strip" aria-label="Developer highlights">
+          <div class="stat-item">
+            <div class="stat-num" id="statProjects">6</div>
+            <div class="stat-label">Projects</div>
+            <div class="stat-note">Apps, web, games &amp; tools</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="statDownloads">—</div>
+            <div class="stat-label">Appaura Downloads</div>
+            <div class="stat-note">Live from GitHub release v1.0.0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="statStars">—</div>
+            <div class="stat-label">GitHub Stars</div>
+            <div class="stat-note">Across public MG repos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker">Selected Work</p>
+            <h2 class="sec-title">Featured Projects</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" type="button" data-filter="android" role="tab" aria-selected="false">Android</button>
+            <button class="filter-btn" type="button" data-filter="web" role="tab" aria-selected="false">Web</button>
+            <button class="filter-btn" type="button" data-filter="games" role="tab" aria-selected="false">Games</button>
+            <button class="filter-btn" type="button" data-filter="tools" role="tab" aria-selected="false">Tools</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-category="android">
+            <div>
+              <div class="project-top">
+                <span class="project-cat">Android &bull; Privacy</span>
+                <span class="project-status" id="appauraBadge">v1.0.0 Live</span>
+              </div>
+              <h3>Appaura</h3>
+              <p>Private, offline-first APK &amp; split-APK backup and restore manager for Android. Zero ads, zero tracking, verified exports with SHA-256 checks, and no internet permission.</p>
+            </div>
+            <div class="project-meta">
+              <div class="tags">
+                <span>Kotlin</span>
+                <span>Jetpack Compose</span>
+                <span>Offline</span>
+              </div>
+              <a class="project-link" href="https://github.com/SuperNovaMG/Appaura" target="_blank" rel="noopener">View Repo &rarr;</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <div>
+              <div class="project-top">
+                <span class="project-cat">Web &bull; Knowledge</span>
+                <span class="project-status">Public Repo</span>
+              </div>
+              <h3>Daypedia</h3>
+              <p>A fast, accessible daily knowledge and calendar web app focused on clean typography, smooth navigation, and lightweight zero-bloat performance.</p>
+            </div>
+            <div class="project-meta">
+              <div class="tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+              </div>
+              <a class="project-link" href="https://github.com/SuperNovaMG/Daypedia" target="_blank" rel="noopener">View Repo &rarr;</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="games">
+            <div>
+              <div class="project-top">
+                <span class="project-cat">Games &bull; Multiplayer</span>
+                <span class="project-status">Ecosystem</span>
+              </div>
+              <h3>Royal Bingo</h3>
+              <p>Multiplayer Bingo experience featuring live rooms, player progression, stats, leaderboards, and Telegram integration for seamless social play.</p>
+            </div>
+            <div class="project-meta">
+              <div class="tags">
+                <span>Multiplayer</span>
+                <span>Telegram</span>
+                <span>Progression</span>
+              </div>
+              <span class="project-status">Private Vault</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="games">
+            <div>
+              <div class="project-top">
+                <span class="project-cat">Games &bull; Real-time</span>
+                <span class="project-status">Ecosystem</span>
+              </div>
+              <h3>Ludo Royale</h3>
+              <p>A modern multiplayer Ludo game with a custom royal interface and low-latency real-time room synchronization built on web technologies.</p>
+            </div>
+            <div class="project-meta">
+              <div class="tags">
+                <span>Next.js</span>
+                <span>React</span>
+                <span>Socket.io</span>
+              </div>
+              <span class="project-status">Private Vault</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="tools">
+            <div>
+              <div class="project-top">
+                <span class="project-cat">Desktop &bull; Utility</span>
+                <span class="project-status">Ecosystem</span>
+              </div>
+              <h3>MG Screen Recorder</h3>
+              <p>Privacy-focused screen recording tool designed for simple capture, quick trimming, and clean creator productivity without bloat.</p>
+            </div>
+            <div class="project-meta">
+              <div class="tags">
+                <span>Desktop</span>
+                <span>Video</span>
+                <span>Privacy</span>
+              </div>
+              <span class="project-status">Private Vault</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="tools">
+            <div>
+              <div class="project-top">
+                <span class="project-cat">Browser &bull; Extension</span>
+                <span class="project-status">Ecosystem</span>
+              </div>
+              <h3>MG Ad Shield</h3>
+              <p>Lightweight ad-blocking and privacy browser extension engineered around modern Manifest V3 APIs and fast rule-based filtering.</p>
+            </div>
+            <div class="project-meta">
+              <div class="tags">
+                <span>MV3</span>
+                <span>Filtering</span>
+                <span>Privacy</span>
+              </div>
+              <span class="project-status">Private Vault</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="loop">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker">Workflow</p>
+            <h2 class="sec-title">My Build Loop</h2>
+          </div>
+          <p class="sec-desc">I don't wait for a perfect blueprint. Most products start with a curious question and move fast into hands-on prototyping.</p>
+        </div>
+
+        <div class="loop-track">
+          <div class="loop-step"><div class="loop-idx">01</div><div class="loop-name">Idea</div></div>
+          <div class="loop-step"><div class="loop-idx">02</div><div class="loop-name">Explore</div></div>
+          <div class="loop-step"><div class="loop-idx">03</div><div class="loop-name">Prototype</div></div>
+          <div class="loop-step"><div class="loop-idx">04</div><div class="loop-name">Build</div></div>
+          <div class="loop-step"><div class="loop-idx">05</div><div class="loop-name">Break</div></div>
+          <div class="loop-step"><div class="loop-idx">06</div><div class="loop-name">Fix</div></div>
+          <div class="loop-step"><div class="loop-idx">07</div><div class="loop-name">Ship</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker">Toolkit</p>
+            <h2 class="sec-title">Tech Stack</h2>
+          </div>
+          <p class="sec-desc">Tools I reach for when turning rough concepts into fast, reliable products across platforms.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-group">
+            <h3>Frontend &amp; UI</h3>
+            <ul class="stack-list">
+              <li>Next.js</li>
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+              <li>HTML5 &amp; CSS3</li>
+              <li>Tailwind CSS</li>
+            </ul>
+          </div>
+
+          <div class="stack-group">
+            <h3>Mobile &amp; Backend</h3>
+            <ul class="stack-list">
+              <li>Kotlin</li>
+              <li>Jetpack Compose</li>
+              <li>Node.js</li>
+              <li>Python</li>
+              <li>Prisma</li>
+              <li>Firebase</li>
+              <li>SQLite</li>
+            </ul>
+          </div>
+
+          <div class="stack-group">
+            <h3>Tools &amp; Cloud</h3>
+            <ul class="stack-list">
+              <li>Git &amp; GitHub</li>
+              <li>Docker</li>
+              <li>Cloudflare</li>
+              <li>Vercel</li>
+              <li>AI Workflows</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="split-grid">
+          <div class="editorial-panel">
+            <p class="sec-kicker">About &amp; AI &times; Coding</p>
+            <h3>Turning curiosity into shipped software</h3>
+            <p>I enjoy building software that feels clean, private, and genuinely useful. AI is a central part of my workflow — helping me explore unfamiliar technologies, rapidly prototype ideas, debug tricky edge cases, and automate repetitive tasks.</p>
+            <p>For me, AI isn't the destination. It's a sharp tool in the toolbox that helps a solo builder ship with speed and craft.</p>
+            <p class="quote-line">“What if I build this?” — Then I build it.</p>
+          </div>
+
+          <div class="editorial-panel">
+            <p class="sec-kicker">Energy Meter</p>
+            <h3>Things I Enjoy</h3>
+            <ul class="focus-list">
+              <li><strong>Shipping products</strong><span class="bar" aria-hidden="true"><span style="width:100%"></span></span></li>
+              <li><strong>Exploring AI tools</strong><span class="bar" aria-hidden="true"><span style="width:95%"></span></span></li>
+              <li><strong>Fixing bugs at 2 AM</strong><span class="bar" aria-hidden="true"><span style="width:95%"></span></span></li>
+              <li><strong>Trying new tech</strong><span class="bar" aria-hidden="true"><span style="width:90%"></span></span></li>
+              <li><strong>Breaking my own code</strong><span class="bar" aria-hidden="true"><span style="width:85%"></span></span></li>
+              <li><strong>Gaming &amp; side quests</strong><span class="bar" aria-hidden="true"><span style="width:80%"></span></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect">
+      <div class="container">
+        <div class="connect-box">
+          <div>
+            <p class="sec-kicker">Connect</p>
+            <h2>Let's build something sharp together.</h2>
+            <p>Follow new releases, experiments, and product drops across MGDevVault and SuperNova MG.</p>
+          </div>
+          <div class="connect-links">
+            <a class="btn btn-primary" href="https://github.com/MGDevVault" target="_blank" rel="noopener">GitHub @MGDevVault</a>
+            <a class="btn btn-secondary" href="https://github.com/SuperNovaMG" target="_blank" rel="noopener">@SuperNovaMG</a>
+            <a class="btn btn-secondary" href="https://supernovamg.pages.dev/" target="_blank" rel="noopener">Website</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> Mohit MG &bull; MGDevVault</span>
+      <span>Built cleanly for GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem("mgdevvault-theme"); } catch (e) {}
+      var currentTheme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      html.setAttribute("data-theme", currentTheme);
+
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var themeTarget = currentTheme === "light" ? 1 : 0;
+      var onThemeChange = function () {};
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      /* Theme toggle */
+      var themeBtn = document.getElementById("themeToggle");
+      themeBtn.addEventListener("click", function () {
+        currentTheme = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", currentTheme);
+        themeTarget = currentTheme === "light" ? 1 : 0;
+        try { localStorage.setItem("mgdevvault-theme", currentTheme); } catch (e) {}
+        onThemeChange();
+      });
+
+      /* Mobile nav toggle */
+      var menuBtn = document.getElementById("menuToggle");
+      var navLinks = document.getElementById("navLinks");
+      menuBtn.addEventListener("click", function () {
+        var open = navLinks.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.textContent = open ? "✕" : "☰";
+      });
+      navLinks.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          navLinks.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.textContent = "☰";
+        });
+      });
+
+      /* Project category filter */
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      var cards = document.querySelectorAll(".project-card");
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var filter = btn.getAttribute("data-filter");
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          cards.forEach(function (card) {
+            var show = filter === "all" || card.getAttribute("data-category") === filter;
+            card.classList.toggle("hidden", !show);
+          });
+        });
+      });
+
+      /* Live GitHub stats for public MG repos */
+      try {
+        Promise.all([
+          fetch("https://api.github.com/repos/SuperNovaMG/Appaura").then(function (r) { return r.ok ? r.json() : null; }),
+          fetch("https://api.github.com/repos/SuperNovaMG/Daypedia").then(function (r) { return r.ok ? r.json() : null; }),
+          fetch("https://api.github.com/repos/SuperNovaMG/Appaura/releases").then(function (r) { return r.ok ? r.json() : []; })
+        ]).then(function (results) {
+          var appaura = results[0];
+          var daypedia = results[1];
+          var releases = Array.isArray(results[2]) ? results[2] : [];
+          var stars = 0;
+          if (appaura && typeof appaura.stargazers_count === "number") stars += appaura.stargazers_count;
+          if (daypedia && typeof daypedia.stargazers_count === "number") stars += daypedia.stargazers_count;
+          document.getElementById("statStars").textContent = stars;
+
+          var downloads = 0;
+          releases.forEach(function (rel) {
+            if (Array.isArray(rel.assets)) {
+              rel.assets.forEach(function (asset) {
+                downloads += asset.download_count || 0;
+              });
+            }
+          });
+          document.getElementById("statDownloads").textContent = downloads;
+          if (releases[0] && releases[0].tag_name) {
+            document.getElementById("appauraBadge").textContent = releases[0].tag_name + " Live";
+          }
+        }).catch(function () {});
+      } catch (e) {}
+
+      /* Subtle WebGL organic emerald glow backdrop */
+      var canvas = document.getElementById("bg-canvas");
+      if (!canvas) return;
+      var gl = null;
+      try {
+        gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false });
+      } catch (e) { gl = null; }
+      if (!gl) return;
+
+      var VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+      var FRAG = [
+        "precision mediump float;",
+        "uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform float uTheme;",
+        "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+        "float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);",
+        " return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}",
+        "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*noise(p);p=p*2.02+vec2(11.3,7.1);a*=.5;}return v;}",
+        "vec3 orb(vec2 p,float t,float R,float bright){",
+        " float ang=atan(p.y,p.x);",
+        " float morph=1.+.12*sin(3.*ang+t*.28)+.08*sin(5.*ang-t*.19);",
+        " float disp=(fbm(p*2.1+vec2(t*.04,-t*.03))-.5)*.28;",
+        " float d=length(p)-R*morph-disp;",
+        " float body=smoothstep(.02,-.02,d);",
+        " float tex=fbm(p*2.8+vec2(-t*.035,t*.025));",
+        " vec3 deep=mix(vec3(.02,.13,.06),vec3(.55,.86,.64),uTheme);",
+        " vec3 mid=mix(vec3(.12,.45,.20),vec3(.30,.78,.48),uTheme);",
+        " vec3 lite=mix(vec3(.45,.85,.42),vec3(.78,.98,.84),uTheme);",
+        " vec3 surf=mix(deep,mid,smoothstep(.25,.75,tex));",
+        " surf=mix(surf,lite,smoothstep(.65,.95,tex)*.45);",
+        " float shade=clamp(.55+.65*dot(normalize(p+vec2(.001)),normalize(vec2(-.55,.7))),0.,1.2);",
+        " vec3 col=surf*shade*body;",
+        " col+=mix(vec3(.32,.80,.46),vec3(.25,.85,.50),uTheme)*exp(-max(d,0.)*4.8)*mix(.34,.18,uTheme);",
+        " return col*bright;",
+        "}",
+        "void main(){",
+        " vec2 uv=gl_FragCoord.xy/uRes;",
+        " float asp=uRes.x/uRes.y;",
+        " vec2 p=vec2((uv.x-.5)*asp,uv.y-.5);",
+        " float t=uTime;",
+        " vec3 col=mix(mix(vec3(.02,.04,.03),vec3(.01,.02,.015),uv.y),mix(vec3(.94,.97,.95),vec3(.97,.99,.975),uv.y),uTheme);",
+        " vec2 m=uMouse*.04;",
+        " col+=orb(p-vec2(min(.58,asp*.36)+m.x,.20+m.y),t,min(.44,asp*.50),0.88);",
+        " col+=orb(p-vec2(-min(.72,asp*.44),-.50),t+25.,.22,.42);",
+        " float vig=smoothstep(1.3,.32,length(p*vec2(.84,1.02)));",
+        " col*=mix(mix(.70,1.,vig),mix(.95,1.,vig),uTheme);",
+        " gl_FragColor=vec4(col,1.);",
+        "}"
+      ].join("\n");
+
+      function makeShader(type, src) {
+        var sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+      }
+
+      var vs = makeShader(gl.VERTEX_SHADER, VERT);
+      var fs = makeShader(gl.FRAGMENT_SHADER, FRAG);
+      if (!vs || !fs) return;
+      var prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+      gl.useProgram(prog);
+
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, "p");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      var uRes = gl.getUniformLocation(prog, "uRes");
+      var uTime = gl.getUniformLocation(prog, "uTime");
+      var uMouse = gl.getUniformLocation(prog, "uMouse");
+      var uTheme = gl.getUniformLocation(prog, "uTheme");
+      var themeMix = themeTarget;
+      var mx = 0, my = 0;
+
+      if (!reduced && window.matchMedia("(hover: hover)").matches) {
+        window.addEventListener("mousemove", function (e) {
+          mx = e.clientX / window.innerWidth - 0.5;
+          my = 0.5 - e.clientY / window.innerHeight;
+        }, { passive: true });
+      }
+
+      function resize() {
+        var scale = window.innerWidth < 760 ? 0.45 : 0.55;
+        canvas.width = Math.max(2, Math.min(1280, Math.floor(window.innerWidth * scale)));
+        canvas.height = Math.max(2, Math.min(860, Math.floor(window.innerHeight * scale)));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+
+      var rafId = null, t0 = performance.now(), last = 0;
+      function frame(now) {
+        if (!reduced && now - last < 33) { rafId = requestAnimationFrame(frame); return; }
+        last = now;
+        themeMix += (themeTarget - themeMix) * 0.08;
+        if (Math.abs(themeTarget - themeMix) < 0.002) themeMix = themeTarget;
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, reduced ? 8.0 : (now - t0) / 1000);
+        gl.uniform2f(uMouse, mx, my);
+        gl.uniform1f(uTheme, themeMix);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        rafId = reduced ? null : requestAnimationFrame(frame);
+      }
+
+      onThemeChange = function () {
+        if (reduced) { themeMix = themeTarget; frame(performance.now()); }
+      };
+      resize();
+      window.addEventListener("resize", function () {
+        resize();
+        if (reduced) frame(performance.now());
+      });
+      if (reduced) {
+        frame(performance.now());
+      } else {
+        rafId = requestAnimationFrame(frame);
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden && rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+          else if (!document.hidden && rafId === null) { rafId = requestAnimationFrame(frame); }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
