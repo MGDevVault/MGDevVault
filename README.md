@@ -15,8 +15,8 @@
   <a href="https://github.com/SuperNovaMG">
     <img src="https://img.shields.io/badge/Studio-SuperNova_MG-052e16?style=for-the-badge&logo=rocket&logoColor=4ade80" alt="SuperNova MG" />
   </a>
-  <a href="https://supernovamg.pages.dev/">
-    <img src="https://img.shields.io/badge/Website-Live_Showcase-15803d?style=for-the-badge&logo=googlechrome&logoColor=f0fdf4" alt="Website" />
+  <a href="https://mgdevvault.github.io/MGDevVault/">
+    <img src="https://img.shields.io/badge/Website-Portfolio_Live-15803d?style=for-the-badge&logo=googlechrome&logoColor=f0fdf4" alt="Website" />
   </a>
 </p>
 
