@@ -12,9 +12,6 @@
   <a href="https://github.com/MGDevVault?tab=repositories">
     <img src="https://img.shields.io/badge/Repositories-Explore-166534?style=for-the-badge&logo=git&logoColor=f0fdf4" alt="Explore Repositories" />
   </a>
-  <a href="https://github.com/SuperNovaMG">
-    <img src="https://img.shields.io/badge/Studio-SuperNova_MG-052e16?style=for-the-badge&logo=rocket&logoColor=4ade80" alt="SuperNova MG" />
-  </a>
   <a href="https://mgdevvault.github.io/MGDevVault/">
     <img src="https://img.shields.io/badge/Website-Portfolio_Live-15803d?style=for-the-badge&logo=googlechrome&logoColor=f0fdf4" alt="Website" />
   </a>
@@ -28,7 +25,7 @@
 
 I'm **Mohit MG** (`MGDevVault`) — an **AI-assisted builder, vibe coder, and product maker** turning raw ideas into real, usable software.
 
-I combine **AI + code + design curiosity** to prototype quickly and ship across web, Android, desktop, browser extensions, and multiplayer games. This repository serves as my developer home and personal vault on GitHub alongside **[SuperNova MG](https://github.com/SuperNovaMG)**.
+I combine **AI + code + design curiosity** to prototype quickly and ship across web, Android, desktop, browser extensions, and multiplayer games. This repository serves as my developer home and personal vault on GitHub.
 
 > *"What if I build this?"* — That's usually where every project begins.
 
@@ -55,8 +52,8 @@ Idea → Explore → Prototype → Build → Break → Fix → Ship
 
 | Project | Description | Focus | Link |
 | --- | --- | --- | --- |
-| **Appaura** | Private, offline-first APK & split-APK backup and restore manager for Android. No ads, no tracking, no internet permission. | `Kotlin` `Compose` `Android` `Privacy` | [Repo](https://github.com/SuperNovaMG/Appaura) |
-| **Daypedia** | Clean, interactive daily knowledge & calendar web experience designed for fast reading and accessibility. | `HTML` `CSS` `JavaScript` `Web` | [Repo](https://github.com/SuperNovaMG/Daypedia) |
+| **Appaura** | Private, offline-first APK & split-APK backup and restore manager for Android. No ads, no tracking, no internet permission. | `Kotlin` `Compose` `Android` `Privacy` | Private Vault |
+| **Daypedia** | Clean, interactive daily knowledge & calendar web experience designed for fast reading and accessibility. | `HTML` `CSS` `JavaScript` `Web` | Private Vault |
 | **Royal Bingo** | Multiplayer Bingo experience with rooms, progression, stats, leaderboards, and Telegram integration. | `Multiplayer` `Gaming` `Telegram` | Private / In Ecosystem |
 | **Ludo Royale** | Modern multiplayer Ludo with a custom interface and real-time room architecture. | `Next.js` `React` `Socket.io` | Private / In Ecosystem |
 | **MG Screen Recorder** | Privacy-focused desktop screen recorder built around clean recording and productivity workflows. | `Desktop` `Video` `Privacy` `UX` | Private / In Ecosystem |
@@ -121,6 +118,6 @@ Gaming & side quests    ████████████████      80
 
 <div align="center">
 
-<sub>Built with curiosity by <b>MOHIT MG</b> • <a href="https://github.com/MGDevVault">MGDevVault</a> &amp; <a href="https://github.com/SuperNovaMG">SuperNova MG</a></sub>
+<sub>Built with curiosity by <b>MOHIT MG</b> • <a href="https://github.com/MGDevVault">MGDevVault</a></sub>
 
 </div>
