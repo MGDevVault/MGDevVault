@@ -12,7 +12,7 @@
   <a href="https://github.com/MGDevVault?tab=repositories">
     <img src="https://img.shields.io/badge/Repositories-Explore-166534?style=for-the-badge&logo=git&logoColor=f0fdf4" alt="Explore Repositories" />
   </a>
-  <a href="https://mgdevvault.github.io/MGDevVault/">
+  <a href="https://mgdevvault.github.io/">
     <img src="https://img.shields.io/badge/Website-Portfolio_Live-15803d?style=for-the-badge&logo=googlechrome&logoColor=f0fdf4" alt="Website" />
   </a>
 </p>
