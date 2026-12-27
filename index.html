@@ -821,7 +821,7 @@
   <main>
     <section class="hero" id="home">
       <div class="container">
-        <p class="eyebrow">Mohit MG &bull; Developer Vault &bull; SuperNova Ecosystem</p>
+        <p class="eyebrow">Mohit MG &bull; Developer Vault &bull; Product Maker</p>
         <h1>Building Ideas Into Reality</h1>
         <p class="hero-sub">
           I'm <strong>Mohit MG (MGDevVault)</strong> — an AI-assisted builder, vibe coder, and product maker crafting offline-first Android apps, fast web experiences, multiplayer games, and privacy utilities.
@@ -830,7 +830,6 @@
         <div class="hero-cta">
           <a class="btn btn-primary" href="#projects">Explore Projects &rarr;</a>
           <a class="btn btn-secondary" href="https://github.com/MGDevVault" target="_blank" rel="noopener">GitHub @MGDevVault</a>
-          <a class="btn btn-secondary" href="https://github.com/SuperNovaMG" target="_blank" rel="noopener">SuperNova MG</a>
         </div>
 
         <div class="stats-strip" aria-label="Developer highlights">
@@ -840,14 +839,14 @@
             <div class="stat-note">Apps, web, games &amp; tools</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num" id="statDownloads">—</div>
-            <div class="stat-label">Appaura Downloads</div>
-            <div class="stat-note">Live from GitHub release v1.0.0</div>
+            <div class="stat-num" id="statRepos">1</div>
+            <div class="stat-label">Public Repos</div>
+            <div class="stat-note">Live on @MGDevVault</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num" id="statStars">—</div>
+            <div class="stat-num" id="statStars">0</div>
             <div class="stat-label">GitHub Stars</div>
-            <div class="stat-note">Across public MG repos</div>
+            <div class="stat-note">Across MGDevVault repos</div>
           </div>
         </div>
       </div>
@@ -874,7 +873,7 @@
             <div>
               <div class="project-top">
                 <span class="project-cat">Android &bull; Privacy</span>
-                <span class="project-status" id="appauraBadge">v1.0.0 Live</span>
+                <span class="project-status">v1.0.0 Built</span>
               </div>
               <h3>Appaura</h3>
               <p>Private, offline-first APK &amp; split-APK backup and restore manager for Android. Zero ads, zero tracking, verified exports with SHA-256 checks, and no internet permission.</p>
@@ -885,7 +884,7 @@
                 <span>Jetpack Compose</span>
                 <span>Offline</span>
               </div>
-              <a class="project-link" href="https://github.com/SuperNovaMG/Appaura" target="_blank" rel="noopener">View Repo &rarr;</a>
+              <span class="project-status">Private Vault</span>
             </div>
           </article>
 
@@ -893,7 +892,7 @@
             <div>
               <div class="project-top">
                 <span class="project-cat">Web &bull; Knowledge</span>
-                <span class="project-status">Public Repo</span>
+                <span class="project-status">Web App</span>
               </div>
               <h3>Daypedia</h3>
               <p>A fast, accessible daily knowledge and calendar web app focused on clean typography, smooth navigation, and lightweight zero-bloat performance.</p>
@@ -904,7 +903,7 @@
                 <span>CSS</span>
                 <span>JavaScript</span>
               </div>
-              <a class="project-link" href="https://github.com/SuperNovaMG/Daypedia" target="_blank" rel="noopener">View Repo &rarr;</a>
+              <span class="project-status">Private Vault</span>
             </div>
           </article>
 
@@ -1092,12 +1091,11 @@
           <div>
             <p class="sec-kicker">Connect</p>
             <h2>Let's build something sharp together.</h2>
-            <p>Follow new releases, experiments, and product drops across MGDevVault and SuperNova MG.</p>
+            <p>Follow new releases, experiments, and product drops from MGDevVault.</p>
           </div>
           <div class="connect-links">
             <a class="btn btn-primary" href="https://github.com/MGDevVault" target="_blank" rel="noopener">GitHub @MGDevVault</a>
-            <a class="btn btn-secondary" href="https://github.com/SuperNovaMG" target="_blank" rel="noopener">@SuperNovaMG</a>
-            <a class="btn btn-secondary" href="https://supernovamg.pages.dev/" target="_blank" rel="noopener">Website</a>
+            <a class="btn btn-secondary" href="https://github.com/MGDevVault?tab=repositories" target="_blank" rel="noopener">Repositories</a>
           </div>
         </div>
       </div>
@@ -1169,33 +1167,22 @@
         });
       });
 
-      /* Live GitHub stats for public MG repos */
+      /* Live GitHub stats for @MGDevVault */
       try {
         Promise.all([
-          fetch("https://api.github.com/repos/SuperNovaMG/Appaura").then(function (r) { return r.ok ? r.json() : null; }),
-          fetch("https://api.github.com/repos/SuperNovaMG/Daypedia").then(function (r) { return r.ok ? r.json() : null; }),
-          fetch("https://api.github.com/repos/SuperNovaMG/Appaura/releases").then(function (r) { return r.ok ? r.json() : []; })
+          fetch("https://api.github.com/users/MGDevVault").then(function (r) { return r.ok ? r.json() : null; }),
+          fetch("https://api.github.com/users/MGDevVault/repos?per_page=100").then(function (r) { return r.ok ? r.json() : []; })
         ]).then(function (results) {
-          var appaura = results[0];
-          var daypedia = results[1];
-          var releases = Array.isArray(results[2]) ? results[2] : [];
-          var stars = 0;
-          if (appaura && typeof appaura.stargazers_count === "number") stars += appaura.stargazers_count;
-          if (daypedia && typeof daypedia.stargazers_count === "number") stars += daypedia.stargazers_count;
-          document.getElementById("statStars").textContent = stars;
-
-          var downloads = 0;
-          releases.forEach(function (rel) {
-            if (Array.isArray(rel.assets)) {
-              rel.assets.forEach(function (asset) {
-                downloads += asset.download_count || 0;
-              });
-            }
-          });
-          document.getElementById("statDownloads").textContent = downloads;
-          if (releases[0] && releases[0].tag_name) {
-            document.getElementById("appauraBadge").textContent = releases[0].tag_name + " Live";
+          var user = results[0];
+          var repos = Array.isArray(results[1]) ? results[1] : [];
+          if (user && typeof user.public_repos === "number") {
+            document.getElementById("statRepos").textContent = user.public_repos;
           }
+          var stars = 0;
+          repos.forEach(function (repo) {
+            if (repo && typeof repo.stargazers_count === "number") stars += repo.stargazers_count;
+          });
+          document.getElementById("statStars").textContent = stars;
         }).catch(function () {});
       } catch (e) {}
 
